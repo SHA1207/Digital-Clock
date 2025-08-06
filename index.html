@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #bf173b 0%, #08398e 100%);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            flex-direction: column;
+        }
+
+        .clock-container {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+            position: relative;
+        }
+
+        .clock-container:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        #digital-clock {
+            font-size: 5rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .date-container {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .controls button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .controls button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #start-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        #stop-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        #message-box {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #ffc107;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #message-box.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .clock-container {
+                padding: 20px 30px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            #digital-clock {
+                font-size: 3rem;
+                letter-spacing: 3px;
+            }
+            .date-container {
+                font-size: 1rem;
+            }
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <h1>Digital Clock</h1>
+        <div id="digital-clock"></div>
+        <div id="date-container" class="date-container"></div>
+        <div class="controls">
+            <button id="start-btn">Start Clock</button>
+            <button id="stop-btn">Stop Clock</button>
+        </div>
+        <div id="message-box"></div>
+    </div>
+<script src= "clock.js"> </script>
+   
+   
+
+</body>
+</html>
